@@ -7,6 +7,16 @@ description: Plan single- or dual-drawer air-fryer meals from recent grocery ord
 
 Lead with what goes in each drawer. Plan for one load with no mid-cook additions, turning, or shaking when the food directions and the desired result allow it. Keep the user's involvement low by making safe, clearly stated assumptions and asking only for details that materially change the plan.
 
+## Continuous improvement
+
+Preserve clear user preferences and useful verified lessons in the relevant guidance, validate changes, and keep conditional detail in linked references. Preserve unrelated edits; exclude private history, credentials and transient cook state. Mark agent-initiated material changes with their date, reason and evidence, distinguishing them from user requests.
+
+Keep detailed personal preference evidence in the host's private records as described in [user preferences](user-preferences.md).
+
+## Skill usage announcement
+
+Briefly name this skill and why it applies before using it, following the user's response preferences. Respect explicit silent-use exceptions.
+
 ## Start with the food the cook has
 
 For a new dinner or stock question, use the cook’s authorised recent grocery orders and any available meal or leftovers notes before asking them to list ingredients. If their setup has iPhone Mirroring, check their own signed-in Zapp or Zoom by Ocado app as described in [connected setup](references/connected-setup.md). Treat purchases as clues to what may be left. If lookup is unavailable, use the receipt, package or ingredients the cook supplies.
@@ -29,6 +39,10 @@ See [planning examples](references/planning.md) for shared drawers, single-drawe
 - Add the finish-together setting or any necessary step and the end check. Say what directions you checked and flag any material estimate. When asked to repeat the plan, repeat the placement alone unless settings are requested or a necessary step would be missed.
 - Give a manual plan for any supported layout. When the cook authorises setup and confirms food is loaded, see [connected setup](references/connected-setup.md) for preparing and monitoring a COSORI program through VeSync. The cook presses Start/Pause at the panel.
 - Answer timing or browning questions using the actual food and its current state. Treat each reported outcome as evidence about that load and model.
+
+## Show time remaining on the computer
+
+After cooking actually starts, also start an easily visible computer countdown so the cook can see how long is left. Choose the best practical existing method without asking them to choose an app; prefer native Clock on a Mac when available and controllable. Follow [the visible countdown procedure](references/visible-countdown.md) for confirmed starts, drawer finish times, setup delay and later changes. The display estimates time remaining; actual appliance state and food checks still establish completion and doneness. A request to edit this workflow does not start a cook or a timer.
 
 ## Weekly public updates
 
