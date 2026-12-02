@@ -35,7 +35,7 @@ When a meal used food from a multi-serving pack and the portion is unknown, keep
 
 See [planning examples](references/planning.md) for shared drawers, single-drawer fallbacks, browning, and care.
 
-When a fully validated time remains unavailable, assess whether a supervised adaptation can be justified using a published food-authority doneness endpoint, such as a thermometer reading or recognised cut checks. State the initial program, the required check and what remains unverified; a checkpoint is not a promised completion time. Never override an explicit defrost-before-cooking requirement or make appearance or an old recipe proof that this load is safe.
+When a fully validated time remains unavailable, assess whether a supervised adaptation can be justified using a published food-authority doneness endpoint, such as a thermometer reading or recognised cut checks. State the initial program, the required check and what remains unverified; a checkpoint is not a promised completion time. Do not replace a thaw-first direction with a guessed generic frozen timing. Any deliberate supervised departure must be within the current authorised scope and justified for the exact product, food state and load, with an authoritative doneness check and explicit disclosure of the departure and uncertainty. User consent, surface appearance or an old recipe does not establish safe doneness.
 
 ## Give a short answer the cook can follow
 
