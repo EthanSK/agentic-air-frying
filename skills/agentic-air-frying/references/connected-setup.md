@@ -19,4 +19,10 @@ Use the [illustrated public setup guide](https://ethansk.github.io/agentic-air-f
 
 Self-improved — 2026-12-01: a verified single-drawer VeSync cook started only its intended zone without an extra panel-selection step. Replaced the routine panel handoff with supported-route recovery and actual all-zone readback; an unset setup card still does not guarantee exclusion.
 
+### Add a drawer after cooking has started
+
+Prefer configuring both drawers before Start and using Sync when their finish times should match. During a cook, add an idle drawer only through a verified zone-specific action. A global Start/Pause press with another drawer cooking can pause the active program.
+
+If the cook wants to stop and restart from the physical panel, first capture the active drawer’s mode, temperature and remaining time. Confirm the model’s controls, then stop, set up both drawers and start again promptly with the carry-over time for the first drawer. Verify both live countdowns and use the usual doneness checks. Keep a partially cooked food, especially poultry, in one continuous preparation and finish it promptly. If a prompt restart or reliable state check is unavailable, finish the first drawer and run the second afterward.
+
 [Public grocery examples](https://ethansk.github.io/agentic-air-frying/setup.html#common-orders) are inspiration for choosing a meal. They do not describe the current user's orders or supply a cooking preset.
