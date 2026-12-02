@@ -29,11 +29,13 @@ When a meal used food from a multi-serving pack and the portion is unknown, keep
 
 1. Establish the exact food and its state (fresh, chilled, or frozen), amount, approximate thickness, and desired result. Use details already supplied. Check the exact product's package or manufacturer directions when available. Identify the fryer model or known drawer layout if that affects what fits or which functions can be used.
 2. Group foods only when their required heat, timing, airflow, and handling are compatible. Leave room for air to circulate and stay within the model's capacity. Prevent cross-contamination, including drips between shelves or onto ready-to-eat food. Use a separate drawer, separate batch, or another appliance when foods cannot share the same conditions safely.
-3. Choose each drawer's mode, temperature, and time from the best available directions. Prefer the food's air-fryer instructions. If using oven directions to estimate an air-fryer plan, name it as an adaptation and state the assumptions and when to check. Never apply a fixed oven-conversion or full-basket multiplier.
+3. Choose each drawer's mode, temperature, and time from the best available directions. Prefer the food's air-fryer instructions. If directions are missing or conflict, look beyond the first ambiguous retailer listing: check the exact product code, printed pack images, manufacturer material and other authentic product evidence before reporting a gap. Do not treat an older recipe or similar variant as exact-product validation. If using oven directions to estimate an air-fryer plan, name it as an adaptation and state the assumptions and when to check. Never apply a fixed oven-conversion or full-basket multiplier.
 4. Confirm any finish-together function in the manual for that exact model. If the model supports staggered starts with independent settings, use that feature when appropriate. Otherwise explain the timing trade-off and give the simplest workable sequence. Make any required preheat, turn, shake, or additional batch clear.
 5. Give the relevant end check for each food, using the packaging and current local food-safety guidance as needed. Keep the estimated countdown separate from doneness. For foods that require thorough cooking, use a suitable check from authoritative guidance. Surface state alone can be misleading.
 
 See [planning examples](references/planning.md) for shared drawers, single-drawer fallbacks, browning, and care.
+
+When a fully validated time remains unavailable, assess whether a supervised adaptation can be justified using a published food-authority doneness endpoint, such as a thermometer reading or recognised cut checks. State the initial program, the required check and what remains unverified; a checkpoint is not a promised completion time. Never override an explicit defrost-before-cooking requirement or make appearance or an old recipe proof that this load is safe.
 
 ## Give a short answer the cook can follow
 
