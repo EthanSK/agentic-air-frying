@@ -46,7 +46,7 @@ The [illustrated setup guide](https://ethansk.github.io/agentic-air-frying/setup
 
 ### Hall of Fame
 
-The [Hall of Fame](https://ethansk.github.io/agentic-air-frying/hall-of-fame.html) collects Ethan’s favourites and the drawer settings behind them. It is generated from the curated private cookbook with `python3 scripts/export-hall-of-fame.py /path/to/hall-of-fame.json`. Add `--check` to compare the source with the published HTML. Edit the cookbook to update recipes.
+The [Hall of Fame](https://ethansk.github.io/agentic-air-frying/hall-of-fame.html) collects Ethan’s favourites and the cooking settings behind them. It is generated from the curated private cookbook with `python3 scripts/export-hall-of-fame.py /path/to/hall-of-fame.json`. Add `--check` to compare the source with the published HTML. Edit the cookbook to update recipes.
 
 The optional [connected workflow](skills/agentic-air-frying/references/connected-setup.md) uses your own signed-in apps. COSORI calls for Start at the appliance.
 

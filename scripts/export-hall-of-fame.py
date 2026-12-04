@@ -28,21 +28,27 @@ def render_pick(pick):
 
 
 def render_recipe(recipe, shared):
-    drawers = []
+    settings = []
+    if "microwave_minutes" in recipe:
+        tested_time = f"{recipe['microwave_minutes']} min"
+        settings.append(
+            "          <div><dt>Microwave</dt>"
+            f"<dd><strong>{escape(tested_time)}</strong><span>Ethan’s tested time</span></dd></div>"
+        )
     for drawer in recipe["drawers"]:
         setting = f"{drawer['mode']} · {drawer['celsius']}°C · {drawer['minutes']} min"
-        drawers.append(
+        settings.append(
             f"          <div><dt>{escape(drawer['name'])}</dt>"
             f"<dd><strong>{escape(setting)}</strong><span>{escape(drawer['food'])}</span></dd></div>"
         )
-    drawer_rows = "\n".join(drawers)
+    setting_rows = "\n".join(settings)
     steps = "\n".join(f"          <li>{escape(step)}</li>" for step in recipe["steps"])
     classes = "hall-recipe hall-recipe-shared" if shared else "hall-recipe"
     return f"""      <article class="{classes}" id="{recipe['id']}">
         <h3>{escape(recipe['title'])}</h3>
         <p>{escape(recipe['summary'])}</p>
         <dl class="hall-settings">
-{drawer_rows}
+{setting_rows}
         </dl>
         <ol>
 {steps}
