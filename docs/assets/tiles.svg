@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360" viewBox="0 0 480 360">
+  <!-- Sage metro tiles in a brick bond. The page supplies the tile colour, so this draws only the glaze, edges and grout. — Claude Fable 5.2 -->
+  <g fill="#fff" fill-opacity=".11">
+    <rect x="122" y="2" width="118" height="58"/>
+    <rect x="362" y="122" width="118" height="58"/>
+    <rect x="62" y="182" width="118" height="58"/>
+    <rect x="302" y="302" width="118" height="58"/>
+  </g>
+  <g fill="#587a3c" fill-opacity=".05">
+    <rect x="182" y="62" width="118" height="58"/>
+    <rect x="2" y="122" width="118" height="58"/>
+    <rect x="242" y="242" width="118" height="58"/>
+    <rect x="62" y="302" width="118" height="58"/>
+  </g>
+  <path fill="none" stroke="#c5d2b5" d="M0 59.5h480M0 119.5h480M0 179.5h480M0 239.5h480M0 299.5h480M0 359.5h480M119.5 2v57M239.5 2v57M359.5 2v57M479.5 2v57M59.5 62v57M179.5 62v57M299.5 62v57M419.5 62v57M119.5 122v57M239.5 122v57M359.5 122v57M479.5 122v57M59.5 182v57M179.5 182v57M299.5 182v57M419.5 182v57M119.5 242v57M239.5 242v57M359.5 242v57M479.5 242v57M59.5 302v57M179.5 302v57M299.5 302v57M419.5 302v57"/>
+  <path fill="none" stroke="#f4f7ec" stroke-width="2" d="M0 1h480M0 61h480M0 121h480M0 181h480M0 241h480M0 301h480M1 0v62M121 0v62M241 0v62M361 0v62M61 60v62M181 60v62M301 60v62M421 60v62M1 120v62M121 120v62M241 120v62M361 120v62M61 180v62M181 180v62M301 180v62M421 180v62M1 240v62M121 240v62M241 240v62M361 240v62M61 300v60M181 300v60M301 300v60M421 300v60"/>
+</svg>

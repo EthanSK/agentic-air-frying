@@ -12,31 +12,70 @@
   font-display: swap;
 }
 
+/* Kitchen materials. Text and surface colours come from this list. The steel
+   of the ticket rail and the wood of the worktop are mixed where they are drawn. — Claude Fable 5.2 */
 :root {
   color-scheme: light;
-  --paper: #f0ebfa;
-  --ink: #23172e;
-  --plum: #43234e;
-  --paprika: #96332d;
-  --muted: #5e5268;
-  --rule: #beb2cd;
-  --white: #fffbff;
+  --tile: #e0e8d4;        /* sage splashback: the page itself — Claude Fable 5.2 */
+  --flour: #fffaf0;       /* docket paper and enamel trays — Claude Fable 5.2 */
+  --ink: #2b1c2d;         /* aubergine-black text — Claude Fable 5.2 */
+  --aubergine: #3b2440;   /* fryer-dark panels — Claude Fable 5.2 */
+  --tomato: #a8301d;      /* the one accent — Claude Fable 5.2 */
+  --butter: #f4d77e;      /* highlights and labels on dark — Claude Fable 5.2 */
+  --muted: #5b4b58;       /* secondary text and control borders — Claude Fable 5.2 */
+  --rule: #b9c6aa;        /* grout-coloured hairlines — Claude Fable 5.2 */
+  --perforation: #cfc5b3; /* dashed lines on paper — Claude Fable 5.2 */
+  --on-dark: #eee4ec;     /* body text on aubergine — Claude Fable 5.2 */
+  --shadow: 43 28 45;     /* ink, used as rgb(var(--shadow) / alpha) — Claude Fable 5.2 */
   --display: "Barlow Condensed", "Arial Narrow", sans-serif;
   --body: "DM Sans", system-ui, sans-serif;
+  --docket-type: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --gutter: max(3rem, calc(50vw - 38.5rem));
+  --radius: .85rem;
+  --tooth: .375rem;
+  --worktop: .9rem;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
 
 html { scroll-padding-top: 2rem; }
 
+/* The page is a tiled splashback. The tiles show behind the header and at the
+   foot of the page, and rest in between so long passages sit on a plain wall. — Claude Fable 5.2 */
 body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
   margin: 0;
-  background: var(--paper);
+  background-color: var(--tile);
+  background-image:
+    linear-gradient(to bottom,
+      rgb(224 232 212 / 0) min(18rem, 18%),
+      var(--tile) min(46rem, 46%),
+      var(--tile) max(100% - 26rem, 54%),
+      rgb(224 232 212 / 0) max(100% - 10rem, 82%)),
+    url("./assets/tiles.svg");
+  background-position: 0 0, 50% 0;
+  background-repeat: no-repeat, repeat;
   color: var(--ink);
   font-family: var(--body);
   font-size: 1rem;
   line-height: 1.6;
 }
+
+/* The wall meets a wooden worktop at the foot of every page. — Claude Fable 5.2 */
+body::after {
+  content: "";
+  flex: none;
+  height: clamp(7rem, 15vw, 10.5rem);
+  margin-top: .5rem;
+  background:
+    linear-gradient(to bottom, #e7c08d 0, #e7c08d 2px, #cf9f66 2px, #cf9f66 62%, #b88850 62%) 0 100% / 100% var(--worktop) no-repeat,
+    url("./assets/counter.svg") right var(--gutter) bottom var(--worktop) / auto calc(100% - var(--worktop)) no-repeat;
+}
+
+main { flex: 1 0 auto; }
 
 h1, h2, h3, p, figure, blockquote { margin: 0; }
 
@@ -53,18 +92,21 @@ h3 { font-size: clamp(1rem, 1.6vw, 1.25rem); line-height: 1.25; }
 
 a { color: inherit; text-underline-offset: .24em; }
 a:hover { text-decoration-thickness: .14em; }
-a:focus-visible { outline: 3px solid currentColor; outline-offset: 5px; }
+a:focus-visible { outline: 3px solid currentColor; outline-offset: 5px; border-radius: 2px; }
+
+::selection { background: var(--butter); color: var(--ink); }
 
 .shell { width: min(100% - 6rem, 77rem); margin-inline: auto; }
 
 .skip {
   position: absolute;
-  z-index: 1;
+  z-index: 2;
   left: 1rem;
   top: 1rem;
   transform: translateY(-200%);
+  border-radius: 99px;
   background: var(--ink);
-  color: var(--white);
+  color: var(--flour);
   padding: .5rem 1rem;
 }
 
@@ -78,8 +120,6 @@ a:focus-visible { outline: 3px solid currentColor; outline-offset: 5px; }
   padding-block: 1.35rem;
 }
 
-.top { border-bottom: 1px solid var(--rule); }
-
 .brand {
   display: inline-flex;
   align-items: center;
@@ -92,7 +132,7 @@ a:focus-visible { outline: 3px solid currentColor; outline-offset: 5px; }
   white-space: nowrap;
 }
 
-.basket-mark { display: inline-flex; gap: 3px; color: var(--paprika); }
+.basket-mark { display: inline-flex; gap: 3px; color: var(--tomato); }
 
 .basket-mark::before, .basket-mark::after {
   content: "";
@@ -107,40 +147,7 @@ a:focus-visible { outline: 3px solid currentColor; outline-offset: 5px; }
 nav { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem 1.7rem; }
 nav a { font-size: .91rem; font-weight: 650; text-decoration: none; }
 nav a:hover { text-decoration: underline; }
-nav a[aria-current="page"] { color: var(--paprika); text-decoration: underline; }
-
-.hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1.10fr) minmax(0, 1fr);
-  align-items: center;
-  gap: clamp(2rem, 5vw, 5rem);
-  padding-block: clamp(2.5rem, 5vw, 5rem);
-}
-
-.eyebrow {
-  display: flex;
-  align-items: center;
-  gap: .65em;
-  margin-bottom: 1.2rem;
-  color: var(--plum);
-  text-transform: uppercase;
-  letter-spacing: .09em;
-  font-size: clamp(.68rem, 1.1vw, .81rem);
-  font-weight: 700;
-}
-
-.eyebrow span { width: 1.35rem; height: 2px; background: var(--paprika); flex-shrink: 0; }
-.hero h1 { font-size: clamp(3.5rem, 6.8vw, 6.2rem); }
-.hero em { display: block; color: var(--paprika); font-style: normal; text-wrap: balance; }
-
-.intro {
-  margin-top: 1.55rem;
-  max-width: 36ch;
-  color: var(--muted);
-  font-size: clamp(1.03rem, 1.75vw, 1.26rem);
-}
-
-.actions { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem 1.5rem; margin-top: 1.7rem; }
+nav a[aria-current="page"] { color: var(--tomato); text-decoration: underline; }
 
 .button {
   display: inline-flex;
@@ -150,22 +157,110 @@ nav a[aria-current="page"] { color: var(--paprika); text-decoration: underline; 
   justify-content: space-between;
   gap: 1.35rem;
   border: 1px solid transparent;
-  border-radius: .28rem;
+  border-radius: 99px;
   background: var(--ink);
-  color: var(--white);
-  padding: .65rem 1rem;
+  color: var(--flour);
+  padding: .65rem 1.3rem;
   font-weight: 700;
   text-decoration: none;
 }
 
-.button:hover { background: var(--plum); }
-.button:focus-visible { outline-color: var(--paprika); }
+.button:hover { background: var(--tomato); }
+.button:focus-visible { outline-color: var(--tomato); }
+.button-light { color: var(--ink); background: var(--flour); }
+.button-light:hover { background: var(--butter); }
+.button-light:focus-visible { outline-color: var(--butter); }
 
 .text-link { font-weight: 700; }
+.actions { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem 1.5rem; margin-top: 1.7rem; }
+
+/* Order dockets. A plan, a recipe or something to ask is a paper ticket held
+   in a steel ticket rail, with a torn edge along the bottom. Hall of Fame
+   recipes get their markup from the export script, so they are named here. — Claude Fable 5.2 */
+.docket, .hall-recipe {
+  position: relative;
+  min-width: 0;
+  margin-bottom: var(--tooth);
+  border-radius: 2px 2px 0 0;
+  background: var(--flour);
+  box-shadow: 0 1px 2px rgb(var(--shadow) / .1), 0 .6rem 1rem -.25rem rgb(var(--shadow) / .16);
+}
+
+.docket::before, .hall-recipe::before {
+  content: "";
+  position: absolute;
+  top: -.45rem;
+  right: -.5rem;
+  left: -.5rem;
+  height: .8rem;
+  border-radius: 99px;
+  background: linear-gradient(to bottom, #f6f7f5, #c3c9c7 38%, #8f9896 62%, #b9bfbd);
+  box-shadow: 0 1px 1.5px rgb(var(--shadow) / .3);
+}
+
+.docket::after, .hall-recipe::after {
+  content: "";
+  position: absolute;
+  top: calc(100% - 1px);
+  right: 0;
+  left: 0;
+  height: calc(var(--tooth) + 1px);
+  background:
+    linear-gradient(var(--flour), var(--flour)) 0 0 / 100% 1px no-repeat,
+    conic-gradient(from -45deg at 50% 100%, var(--flour) 90deg, transparent 0) 50% 100% / calc(var(--tooth) * 2) var(--tooth) repeat-x;
+}
+
+/* Small printed labels on dockets and step headings. — Claude Fable 5.2 */
+.drawer-sheet small, .part {
+  color: var(--tomato);
+  font-family: var(--docket-type);
+  font-weight: 700;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.10fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
+  padding-block: clamp(1.75rem, 4vw, 4rem) clamp(2.5rem, 5vw, 5rem);
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: .65em;
+  margin-bottom: 1.2rem;
+  color: var(--aubergine);
+  text-transform: uppercase;
+  letter-spacing: .09em;
+  font-size: clamp(.68rem, 1.1vw, .81rem);
+  font-weight: 700;
+}
+
+/* A chef's hat marks the cooking skill. — Claude Fable 5.2 */
+.eyebrow span {
+  flex-shrink: 0;
+  width: 1.75em;
+  height: 1.6em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Cpath fill='%23a8301d' d='M7 14.2A5 5 0 0 1 6.6 4.4a5.6 5.6 0 0 1 10.8 0A5 5 0 0 1 17 14.2v2.3H7z'/%3E%3Crect x='7' y='18' width='10' height='3.2' rx='1' fill='%23a8301d'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.hero h1 { font-size: clamp(3.5rem, 6.8vw, 6.2rem); }
+.hero em { display: block; color: var(--tomato); font-style: normal; text-wrap: balance; }
+
+.intro {
+  margin-top: 1.55rem;
+  max-width: 36ch;
+  color: var(--muted);
+  font-size: clamp(1.03rem, 1.75vw, 1.26rem);
+}
+
 .compatibility { margin-top: 1rem; color: var(--muted); font-size: .9rem; }
 .compatibility span { padding-inline: .25rem; }
 
-.drawer-sheet { background: var(--ink); color: var(--white); border-radius: .36rem; overflow: hidden; }
+.drawer-sheet { padding: 1.05rem .7rem .1rem; }
 
 .drawer-sheet img {
   display: block;
@@ -173,15 +268,15 @@ nav a[aria-current="page"] { color: var(--paprika); text-decoration: underline; 
   height: auto;
   aspect-ratio: 1.21;
   object-fit: cover;
+  border-radius: 2px;
 }
 
 .drawer-sheet figcaption { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-
-.drawer-sheet figcaption > span { padding: .8rem clamp(.75rem, 2.4vw, 1.6rem) .95rem; }
-.drawer-sheet figcaption > span + span { border-left: 1px solid #715f7d; }
+.drawer-sheet figcaption > span { padding: .8rem clamp(.6rem, 1.6vw, 1rem) .85rem .1rem; }
+.drawer-sheet figcaption > span + span { border-left: 1px dashed var(--perforation); padding-left: clamp(.6rem, 1.6vw, 1rem); }
 .drawer-sheet small, .drawer-sheet strong { display: block; }
-.drawer-sheet small { color: #e2cde8; font-size: .68rem; text-transform: uppercase; letter-spacing: .115em; font-weight: 700; }
-.drawer-sheet strong { margin-top: .12rem; font-size: clamp(.84rem, 1.4vw, 1.15rem); }
+.drawer-sheet small { font-size: .68rem; }
+.drawer-sheet strong { margin-top: .15rem; font-size: clamp(.9rem, 1.4vw, 1.15rem); line-height: 1.3; }
 
 .workflow, .example, .privacy { padding-block: clamp(2.5rem, 5vw, 4.5rem); border-top: 1px solid var(--rule); }
 
@@ -194,53 +289,46 @@ nav a[aria-current="page"] { color: var(--paprika); text-decoration: underline; 
   margin: 2rem 0 0;
 }
 
-.steps li::marker { color: var(--paprika); font: 800 1.45rem/1 var(--display); }
+.steps li::marker { color: var(--tomato); font: 800 1.45rem/1 var(--display); }
 .steps h3 { margin-top: .5rem; }
 .steps p, .example > div p, .privacy p { color: var(--muted); margin-top: .55rem; }
 
 .example {
   display: grid;
   grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
-  gap: 1.65rem clamp(2rem, 7vw, 7rem);
+  gap: 2.2rem clamp(2rem, 7vw, 7rem);
   align-items: center;
 }
 
 .example blockquote {
-  min-width: 0;
-  border-left: .35rem solid var(--paprika);
-  color: var(--plum);
-  font-size: clamp(1.2rem, 2.05vw, 1.65rem);
+  padding: 2rem clamp(1.1rem, 3vw, 2.25rem) 1.6rem;
+  font-size: clamp(1.15rem, 1.95vw, 1.55rem);
   font-weight: 600;
-  line-height: 1.42;
-  padding-block: .35rem;
-  padding-left: clamp(1rem, 3vw, 2.25rem);
+  line-height: 1.45;
 }
 
 .install {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 2rem clamp(2rem, 7vw, 7rem);
-  border-radius: .36rem;
+  border-radius: calc(var(--radius) + .25rem);
   padding: clamp(1.5rem, 4vw, 3.6rem);
-  background: var(--plum);
-  color: var(--white);
+  background: var(--aubergine);
+  color: var(--flour);
 }
 
-.install p { color: #f3ebf7; margin-top: .65rem; }
+.install p { color: var(--on-dark); margin-top: .65rem; }
 .install .button { margin-top: 1.35rem; }
-.button-light { color: var(--ink); background: var(--white); }
-.button-light:hover { background: #e8d9f0; }
-.button-light:focus-visible { outline-color: var(--white); }
 
 .destinations { align-self: center; }
-.destinations > div { padding-block: 1rem; border-bottom: 1px solid #a189a9; }
+.destinations > div { padding-block: 1rem; border-bottom: 1px solid rgb(255 250 240 / .28); }
 .destinations > div:first-child { padding-top: 0; }
 .destinations .text-link { display: inline-block; margin-top: 1rem; }
 
 code {
   font-size: .94em;
-  background: #ffffff20;
-  border-radius: .2rem;
+  background: rgb(255 250 240 / .14);
+  border-radius: .25rem;
   padding: .08em .3em;
   overflow-wrap: anywhere;
 }
@@ -248,21 +336,26 @@ code {
 .privacy { border: 0; max-width: 72ch; }
 .privacy h2 { font-size: clamp(2.15rem, 3.5vw, 3rem); }
 .foot { border-top: 1px solid var(--rule); }
-.missing { padding-block: 4rem; }
-.missing p { margin-block: 1rem; }
 
+.missing { display: grid; align-content: center; justify-items: center; padding-block: 4rem; }
+.missing .docket { width: min(100%, 31rem); padding: 2.3rem clamp(1.2rem, 5vw, 2rem) 1.9rem; }
+.missing h1 { font-size: clamp(2.9rem, 10vw, 4.4rem); }
+.missing p { margin-block: 1rem 1.4rem; }
+
+/* Enamel tray: a rounded flour-white surface for groups of things. — Claude Fable 5.2 */
 .setup-summary {
   padding: clamp(1.3rem, 3.3vw, 3rem);
   margin-bottom: clamp(2.5rem, 5vw, 4.5rem);
-  border-left: .35rem solid var(--paprika);
-  background: #e8dff1;
+  border: 1px solid var(--rule);
+  border-radius: calc(var(--radius) + .25rem);
+  background: var(--flour);
 }
 
 .setup-summary-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; }
 .setup-summary-heading .actions { margin: 0; }
 .setup-summary-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; margin-top: 1.6rem; }
-.setup-summary-card img { display: block; width: 100%; height: auto; border-radius: .36rem; }
-.setup-summary-card .cosori-product-photo { aspect-ratio: 3 / 2; object-fit: contain; background: white; }
+.setup-summary-card img { display: block; width: 100%; height: auto; border-radius: .5rem; }
+.setup-summary-card .cosori-product-photo { aspect-ratio: 3 / 2; object-fit: contain; border: 1px solid var(--rule); background: white; }
 .setup-summary-card h3 { margin-top: .8rem; }
 .setup-summary-card p { margin-top: .35rem; color: var(--muted); }
 
@@ -276,38 +369,39 @@ code {
 
 .setup-intro h1 { font-size: clamp(3.5rem, 7.4vw, 6.4rem); text-wrap: initial; }
 .setup-intro .intro { max-width: 40ch; }
-.setup-index { display: block; min-width: 0; border-left: .3rem solid var(--paprika); padding-left: 1.2rem; }
-.setup-index ol { padding-left: 1.3rem; margin: 0 0 .8rem; }
+.setup-index { display: block; padding: 1.8rem 1.4rem 1.2rem; }
+.setup-index ol { padding-left: 1.3rem; margin: 0 0 .55rem; }
 .setup-index li { padding: .28rem 0; }
-.setup-index li::marker { color: var(--paprika); font-weight: 700; }
-.setup-index > a { color: var(--muted); }
+.setup-index li::marker { color: var(--tomato); font-weight: 700; }
+.setup-index > a { display: block; border-top: 1px dashed var(--perforation); padding-top: .8rem; color: var(--muted); }
 
 .setup-step, .common-orders { border-top: 1px solid var(--rule); }
 .setup-step h2, .common-orders h2 { font-size: clamp(2.75rem, 4.75vw, 4.5rem); text-wrap: initial; }
 .setup-step p:not(.part), .common-orders > p { margin-top: .85rem; color: var(--muted); }
-.part { margin-bottom: .65rem; color: var(--paprika); font-size: .79rem; font-weight: 700; letter-spacing: .075em; text-transform: uppercase; }
+.part { margin-bottom: .65rem; font-size: .76rem; }
 .setup-instructions { padding-left: 1.4rem; margin: 1.15rem 0; }
 .setup-instructions li { padding-left: .2rem; margin: .55rem 0; }
-.setup-instructions li::marker { color: var(--paprika); font-weight: 700; }
+.setup-instructions li::marker { color: var(--tomato); font-weight: 700; }
 .resource-links { padding: 0; list-style: none; margin: 1.15rem 0 0; }
 .resource-links li + li { margin-top: .35rem; }
-.resource-links a { color: var(--plum); font-weight: 650; }
-.setup-photo { overflow: hidden; border-radius: .36rem; background: var(--plum); color: var(--white); }
-.setup-photo img { display: block; width: 100%; height: auto; }
-.setup-photo figcaption { padding: .85rem 1.1rem; font-size: .86rem; }
+.resource-links a { color: var(--aubergine); font-weight: 650; }
+.setup-photo { overflow: hidden; border: 1px solid var(--rule); border-radius: var(--radius); background: var(--flour); }
+.setup-photo img { display: block; width: 100%; height: auto; background: white; }
+.setup-photo figcaption { padding: .85rem 1.1rem; color: var(--muted); font-size: .86rem; }
 
-.settings-note { margin: 0; padding: .3rem clamp(1rem, 3vw, 2rem); border-radius: .36rem; background: var(--plum); color: var(--white); }
+/* What the fryer and VeSync show, set like the labels on the fryer's panel. — Claude Fable 5.2 */
+.settings-note { margin: 0; padding: .45rem clamp(1rem, 3vw, 2rem); border-radius: var(--radius); background: var(--aubergine); color: var(--flour); }
 .settings-note > div { padding: 1.15rem 0; }
-.settings-note > div + div { border-top: 1px solid #a189a9; }
-.settings-note dt { font-size: 1.12rem; font-weight: 700; }
-.settings-note dd { color: #f3ebf7; margin: .22rem 0 0; }
+.settings-note > div + div { border-top: 1px solid rgb(255 250 240 / .24); }
+.settings-note dt { display: inline-block; border: 1.5px solid var(--butter); border-radius: 99px; padding: .1rem .75rem; color: var(--butter); font-size: .78rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; }
+.settings-note dd { margin: .5rem 0 0; color: var(--on-dark); }
 
 .common-orders { padding-block: clamp(2.5rem, 5vw, 4.75rem); }
 .common-orders > p { max-width: 65ch; }
-.orders-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem 2rem; margin-top: 1.75rem; }
-.orders-grid article { border-top: 2px solid var(--paprika); padding-top: .85rem; }
+.orders-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.2rem 1.9rem; margin-top: 2.2rem; }
+.orders-grid .docket { padding: 1.7rem 1.15rem 1.2rem; }
 .orders-grid p { margin-top: .45rem; color: var(--muted); }
-.common-orders .shop-links { display: flex; flex-wrap: wrap; gap: .5rem 1.2rem; margin-top: 1.35rem; color: var(--plum); font-weight: 700; }
+.common-orders .shop-links { display: flex; flex-wrap: wrap; gap: .5rem 1.2rem; margin-top: 1.6rem; color: var(--aubergine); font-weight: 700; }
 
 .catalog-intro, .catalog-preview { padding-block: clamp(2.5rem, 5vw, 4.5rem); }
 .catalog-intro h1 { font-size: clamp(3.65rem, 8vw, 6.45rem); text-wrap: initial; }
@@ -319,43 +413,89 @@ code {
 .gallery-toolbar:not([hidden]) { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1.15rem; }
 .gallery-total { color: var(--muted); font-size: .85rem; }
 .gallery-buttons { display: flex; gap: .5rem; }
-.gallery-buttons button { width: 2.75rem; height: 2.75rem; border: 1px solid var(--rule); border-radius: .3rem; background: var(--white); color: var(--ink); font: 700 1.25rem var(--body); cursor: pointer; }
-.gallery-buttons button:hover:not(:disabled) { border-color: var(--plum); background: var(--plum); color: var(--white); }
+.gallery-buttons button { width: 2.75rem; height: 2.75rem; border: 1px solid var(--muted); border-radius: 50%; background: var(--flour); color: var(--ink); font: 700 1.25rem var(--body); cursor: pointer; }
+.gallery-buttons button:hover:not(:disabled) { border-color: var(--ink); background: var(--ink); color: var(--flour); }
 .gallery-buttons button:disabled { opacity: .45; cursor: default; }
-.gallery-buttons button:focus-visible, .catalog-gallery:focus-visible { outline: 2px solid var(--plum); outline-offset: 3px; }
-.catalog-gallery { grid-auto-flow: column; grid-auto-columns: clamp(13.5rem, 22%, 16rem); align-items: start; overflow-x: auto; margin-top: .65rem; padding: .15rem .15rem .75rem; scroll-padding-inline: .15rem; scroll-snap-type: x proximity; scrollbar-color: var(--rule) var(--paper); }
+.gallery-buttons button:focus-visible, .catalog-gallery:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.catalog-gallery { grid-auto-flow: column; grid-auto-columns: clamp(13.5rem, 22%, 16rem); align-items: start; overflow-x: auto; margin-top: .65rem; padding: .2rem .15rem 1rem; scroll-padding-inline: .15rem; scroll-snap-type: x proximity; scrollbar-color: var(--rule) transparent; }
 .catalog-gallery .catalog-card { min-height: 9rem; scroll-snap-align: start; }
 .gallery-status:empty { display: none; }
 .catalog-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-bottom: 3rem; }
-.catalog-card { overflow: hidden; min-width: 0; border: 1px solid var(--rule); border-radius: .36rem; background: var(--white); }
+.catalog-card { overflow: hidden; min-width: 0; border: 1px solid var(--rule); border-radius: var(--radius); background: var(--flour); }
+.catalog-card:hover { border-color: var(--muted); box-shadow: 0 .2rem .5rem rgb(var(--shadow) / .12); }
 .catalog-product-link { display: block; height: 100%; text-decoration: none; }
-.catalog-product-link:focus-visible { outline-offset: -3px; }
+.catalog-product-link:focus-visible { outline-offset: -3px; border-radius: var(--radius); }
 .catalog-product-preview { display: block; width: 100%; aspect-ratio: 1200 / 630; object-fit: contain; background: white; border-bottom: 1px solid var(--rule); }
 .catalog-card-body { padding: .8rem; }
 .catalog-card h2, .catalog-card h3 { color: var(--ink); font: 700 .99rem/1.3 var(--body); text-wrap: initial; overflow-wrap: anywhere; }
 .catalog-card-meta { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .2rem .5rem; color: var(--muted); font-size: .78rem; margin: 0 0 .55rem; }
 .catalog-preview .catalog-card-meta { margin-top: 0; }
-.order-count { border-radius: .25rem; background: #e8dff1; color: var(--plum); padding: .1rem .4rem; font-weight: 700; }
+.order-count { border-radius: 99px; background: var(--butter); color: var(--ink); padding: .1rem .55rem; font-weight: 700; }
 .catalog-card-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; margin-top: .65rem; font-size: .83rem; color: var(--muted); }
-.catalog-card-action { color: var(--plum); font-weight: 700; text-decoration: underline; text-underline-offset: .24em; }
+.catalog-card-action { color: var(--aubergine); font-weight: 700; text-decoration: underline; text-underline-offset: .24em; }
 .catalog-product-link:hover .catalog-card-action { text-decoration-thickness: .14em; }
 .catalog-browser { border-top: 1px solid var(--rule); padding-top: 1.45rem; }
 .catalog-coverage { margin: 0 0 1rem; color: var(--muted); }
 .catalog-controls:not([hidden]) { display: flex; flex-wrap: wrap; align-items: end; gap: .75rem; }
 .catalog-controls label, .catalog-filter { display: grid; gap: .2rem; font-weight: 700; }
-.catalog-controls input, .catalog-controls select { font: inherit; font-weight: 400; padding: .55rem .7rem; background: var(--white); color: var(--ink); border: 1px solid var(--muted); border-radius: .27rem; min-width: 0; max-width: 100%; }
+.catalog-controls input, .catalog-controls select { font: inherit; font-weight: 400; padding: .55rem .8rem; background: var(--flour); color: var(--ink); border: 1px solid var(--muted); border-radius: .5rem; min-width: 0; max-width: 100%; }
 .catalog-controls .favourites-toggle { display: flex; gap: .4rem; align-items: center; min-height: 2.8rem; }
-.favourites-toggle input { width: 1.15rem; height: 1.15rem; accent-color: var(--plum); }
-.catalog-controls :focus-visible { outline: 3px solid var(--paprika); outline-offset: 3px; }
+.favourites-toggle input { width: 1.15rem; height: 1.15rem; accent-color: var(--aubergine); }
+.catalog-controls :focus-visible { outline: 3px solid var(--tomato); outline-offset: 3px; }
 .catalog-status { margin-top: 1rem; color: var(--muted); }
 
+/* Motion. The hero docket settles on its rail once, the way a ticket swings
+   when it is pushed in. The rail turns the opposite way by the same amount
+   about the same point, so it stays still while the paper moves. — Claude Fable 5.2 */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+
+  .button { transition: background-color .15s ease, transform .15s ease; }
+  .button:active { transform: translateY(1px); }
+  .catalog-card { transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease; }
+  .catalog-card:hover { transform: translateY(-2px); }
+
+  .drawer-sheet, .missing .docket {
+    transform-origin: 50% 0;
+    animation: docket-settle 1.3s cubic-bezier(.33, 0, .3, 1) both;
+  }
+
+  .drawer-sheet::before, .missing .docket::before {
+    transform-origin: 50% .45rem;
+    animation: docket-rail 1.3s cubic-bezier(.33, 0, .3, 1) both;
+  }
+}
+
+@keyframes docket-settle {
+  0% { transform: rotate(-1.6deg); }
+  40% { transform: rotate(.7deg); }
+  70% { transform: rotate(-.25deg); }
+  100% { transform: rotate(0); }
+}
+
+@keyframes docket-rail {
+  0% { transform: rotate(1.6deg); }
+  40% { transform: rotate(-.7deg); }
+  70% { transform: rotate(.25deg); }
+  100% { transform: rotate(0); }
+}
+
+/* When the system picks the colours, drop the drawn materials and outline the paper. — Claude Fable 5.2 */
+@media (forced-colors: active) {
+  body { background-image: none; }
+  body::after, .docket::before, .docket::after, .hall-recipe::before, .hall-recipe::after { display: none; }
+  .docket, .hall-recipe { border: 1px solid CanvasText; }
+}
+
 @media (max-width: 895px) {
+  :root { --gutter: 1.5rem; }
   .shell { width: calc(100% - 3rem); }
   .hero { gap: 1.8rem; }
   .actions { column-gap: 1rem; }
 }
 
 @media (max-width: 700px) {
+  body { background-size: auto, 360px 270px; }
   .hero { grid-template-columns: 1fr; }
   .hero h1 { font-size: clamp(3.5rem, 12vw, 6.3rem); }
   .drawer-sheet img { aspect-ratio: 1.35; }
@@ -371,6 +511,7 @@ code {
 }
 
 @media (max-width: 435px) {
+  :root { --gutter: 1rem; }
   .shell { width: calc(100% - 2rem); }
   .top, .foot { align-items: flex-start; flex-direction: column; }
   nav { column-gap: 1.2rem; }
