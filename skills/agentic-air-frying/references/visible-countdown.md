@@ -25,3 +25,9 @@ Use the cook's existing monitoring and any new user reports to maintain the disp
 Changing a computer timer never authorises changing the appliance program. A timer setup failure never justifies resending a program or toggling Start/Pause. Preserve unrelated computer timers and audio settings; avoid timer options that stop media playback. Do not add routine spoken narration or cleanup reminders.
 
 At zero, treat the countdown as an estimate reaching its deadline. Verify actual appliance completion through the existing workflow and apply the food's relevant doneness check; a computer timer proves neither. Stop or dismiss this cook's obsolete timer when actual completion or cancellation is established. Do not automatically restart cooking or extend it because a timer expired.
+
+## Stop an expired Mac Clock alarm
+
+If the Clock countdown has expired and its alarm is still sounding, use **Options → Stop** on the exact Clock notification. An expired timer can be absent from Clock's active list while its notification still needs attention. [Apple Clock timer guide](https://support.apple.com/guide/clock-mac/set-timers-apdw3d5aebf9/mac)
+
+When the popup is out of view, inspect Notification Centre. Its macOS Accessibility tree may expose a group labelled with Clock and the timer name. If the group exposes a named Stop action, invoke that exact action and verify that the group disappears. Leave other timers and notifications alone. If Stop is unavailable, direct the cook to the exact notification.
